@@ -34,14 +34,25 @@ Parties sometimes don't have lawyers. These are called "self represented parties
 
 We attempt to extract the "representation" of a party. That is, the name of the lawyer, or any other comment recorded where the lawyer's name would normally appear. This will also capture parties that appear self-represented.
 
-## Example
+**NB - Multiple name fields (names or appearance) may be a single long string or separated into array items. The database schema of the table is text arrays for both names and appearance.**
+
+## Example 1
 
 ![image](https://user-images.githubusercontent.com/3869728/92093438-76a6ce80-ee27-11ea-8ab1-3120dae7a933.png)
 
-Expected result for this case id:
+Expected result for this case:
 | party_type | names | appearance |
 | --- | --- | --- | 
 |appellant | "MARK ARNOLD CLAYTON" | "M J McCartney QC and K  E Sullivan" |
 | respondent | "MELANIE ANN CLAYTON" | "J R Hosking" |
 
-NB - Multiple name fields (names or appearance) may be a single long string or separated into array items. The database schema of the table is text arrays for both names and appearance.
+## Example 2
+
+![image](https://user-images.githubusercontent.com/3869728/92094079-2bd98680-ee28-11ea-8ea9-bd6030e59a11.png)
+
+Expected result for this case:
+| party_type | names | appearance |
+| --- | --- | --- | 
+| applicant | "DAVID IAN HENDERSON" | "in person" | 
+
+Alternatively, it would be satisfactory for the parser to return "Applicant in person" for the appearance.
